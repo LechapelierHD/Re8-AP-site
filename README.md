@@ -1,7 +1,5 @@
 # Resident Evil Village (RE8) - Archipelago Randomizer
 
-An [Archipelago](https://archipelago.gg) multiworld randomizer mod and dedicated launcher for **Resident Evil Village** (*RE8*).
-
 > ⚠️ **Status:** Work in Progress (WIP) – Features and logic are actively being developed.
 
 ## 📖 Overview
