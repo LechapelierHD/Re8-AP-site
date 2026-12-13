@@ -92,12 +92,6 @@
                 <a class="btn btn-primary" id="clientDownloadBtn" href="#" target="_blank" rel="noopener noreferrer" data-i18n="btn_download"></a>
             </article>
             <article class="dl-card">
-                <h3 data-i18n="h_source"></h3>
-                <p data-i18n="source_desc"></p>
-                <p class="hint" id="sourceVersionHint"></p>
-                <a class="btn btn-secondary" id="sourceDownloadBtn" href="#" target="_blank" rel="noopener noreferrer" data-i18n="btn_github"></a>
-            </article>
-            <article class="dl-card">
                 <h3 data-i18n="h_patch"></h3>
                 <p data-i18n="patch_desc"></p>
                 <p class="hint" id="patchVersionHint"></p>
@@ -183,8 +177,6 @@
     let toastTimer;
     let lang = localStorage.getItem("re8ap_lang") || "en";
 
-    const SOURCE_DOWNLOAD_URL = "https://github.com/LechapelierHD/Re8-AP-site/releases/download/v1.0.23/RE8_AP_Source_1.0.23.zip";
-    const SOURCE_VERSION = "1.0.23";
     const CLIENT_DOWNLOAD_URL = "https://github.com/LechapelierHD/Re8-AP-site/releases/download/v1.0.41/RE8.AP.Launcher.exe";
     const CLIENT_VERSION = "1.0.23";
     const PATCH_DOWNLOAD_URL = "https://github.com/LechapelierHD/Re8-AP-site/releases/download/v1.0.23/re8ap_patch_1.0.23.zip";
@@ -214,10 +206,6 @@
             nav_install: "Installation",
             nav_community: "Communauté",
             h_quick: "Démarrage rapide",
-            h_source: "Code source",
-            source_desc: "Lua, apworld Python et lanceur C# du projet, sur GitHub.",
-            hint_source_paste: "Dépôt GitHub non configuré pour le moment.",
-            hint_source_ready: "Le code du projet est sur GitHub.",
             h_download: "Télécharger le client",
             client_desc: "Lanceur RE8.AP.Launcher.exe. REFramework est un zip séparé.",
             hint_paste: "Client non configuré pour le moment.",
@@ -232,7 +220,6 @@
             hint_ref_ready: "REFramework_RE8_1.5.9.1.zip — à part du client.",
             hint_version: "Version {v}",
             btn_download: "Télécharger",
-            btn_github: "GitHub",
             h_install: "1. Installation",
             install_p: "Installe <strong>Resident Evil Village</strong> via Steam, télécharge le client et le zip REFramework (séparé), puis lance <code>RE8.AP.Launcher.exe</code>.",
             install_hint: "État de la configuration : détecte le jeu, installe REFramework (zip séparé ou téléchargement) + scripts Lua.",
@@ -261,10 +248,6 @@
             nav_install: "Install",
             nav_community: "Community",
             h_quick: "Quick start",
-            h_source: "Source code",
-            source_desc: "Project Lua, Python apworld, and C# launcher, on GitHub.",
-            hint_source_paste: "GitHub repository not configured yet.",
-            hint_source_ready: "The project source is on GitHub.",
             h_download: "Download the client",
             client_desc: "RE8.AP.Launcher.exe launcher. REFramework is a separate zip.",
             hint_paste: "Client not configured yet.",
@@ -279,7 +262,6 @@
             hint_ref_ready: "REFramework_RE8_1.5.9.1.zip — separate from the client.",
             hint_version: "Version {v}",
             btn_download: "Download",
-            btn_github: "GitHub",
             h_install: "1. Install",
             install_p: "Install <strong>Resident Evil Village</strong> via Steam, download the client and the separate REFramework zip, then run <code>RE8.AP.Launcher.exe</code>.",
             install_hint: "Setup status: detect the game, install REFramework (separate zip or download) + Lua scripts.",
@@ -318,7 +300,6 @@
         const statVersion = $("statVersion");
         if (statVersion) statVersion.textContent = "Client " + CLIENT_VERSION;
         syncClientDownload();
-        syncSourceDownload();
         syncPatchDownload();
         syncRefDownload();
         ["discordBtn", "discordTopBtn", "discordHeroBtn"].forEach((id) => {
@@ -347,10 +328,6 @@
         if (!valid) hint.textContent = t(pasteKey);
         else if (cleanVersion) hint.textContent = t("hint_version").replace("{v}", cleanVersion);
         else hint.textContent = t(readyKey);
-    }
-
-    function syncSourceDownload() {
-        syncDownload("sourceDownloadBtn", "sourceVersionHint", SOURCE_DOWNLOAD_URL, SOURCE_VERSION, "hint_source_paste", "hint_source_ready");
     }
 
     function syncClientDownload() {
